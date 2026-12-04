@@ -8,7 +8,7 @@ a{color:inherit;text-decoration:none}
 .wrap{width:min(91%,75rem);margin-inline:auto}
 .bar{min-height:5.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line)}
 .brand{display:inline-flex;align-items:center;white-space:nowrap;font-size:1.55rem;font-weight:850;letter-spacing:-.07em}
-.brand img{margin-right:.6rem}
+.brand img{flex:none;margin-right:.65rem}
 .brand-dev{font-weight:600;color:var(--accent)}
 nav{display:flex;gap:clamp(.75rem,3vw,2.5rem);color:var(--muted);font-size:.95rem}
 nav a,.button{min-height:2.75rem;display:inline-flex;align-items:center}
@@ -19,10 +19,10 @@ nav a:hover,.text-link:hover{color:var(--accent)}
 .primary{background:var(--accent);color:#fff}
 .primary:hover{background:#182ca8}
 .text-link{padding-inline:.25rem}
-.hero{min-height:clamp(32rem,53vw,43rem);display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:var(--gap);padding-block:clamp(2rem,5vw,5rem);border-bottom:1px solid var(--line)}
-.hero-art{grid-area:1 / 2;aspect-ratio:1;overflow:hidden;background:#101013;border-radius:.9rem}
-.hero-copy{grid-area:1 / 1}
+.hero{display:grid;justify-items:center;padding-block:clamp(4rem,9vw,8rem);border-bottom:1px solid var(--line);text-align:center}
 .hero-copy{max-width:53rem}
+.hero .intro{margin-inline:auto}
+.hero .actions{justify-content:center}
 .tag{margin:0 0 1.2rem;color:var(--accent);font-size:.875rem;font-weight:750;letter-spacing:.16em}
 h1,h2,h3,p,figure{margin:0}
 h1,h2{line-height:.99;letter-spacing:-.075em;font-weight:760;text-wrap:balance}
@@ -81,11 +81,7 @@ textarea{resize:vertical}
 @media(max-width:740px){
 .bar{flex-wrap:wrap;padding-block:.85rem}
 nav{order:3;width:100%;justify-content:space-between;gap:.4rem}
-.hero{align-items:stretch;min-height:auto;padding-block:3rem 2rem;display:flex;flex-direction:column}
-.hero-copy{order:-1}
-.hero-art{width:100%;aspect-ratio:1.55}
 .services,.projects-grid,.process,.contact{grid-template-columns:1fr}
 .process .section-top{margin-bottom:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.hero-art img{display:block;width:100%;height:100%;object-fit:cover}
