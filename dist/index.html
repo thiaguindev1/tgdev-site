@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A TG Dev cria sites institucionais, landing pages e reformula sites para empresas. Conheça os serviços e prepare seu pedido de orçamento.">
+<meta name="theme-color" content="#101013">
+<title>TG Dev — Desenvolvimento de sites</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#inicio">Ir para o conteúdo</a>
+<header class="wrap bar">
+<a class="brand" href="#inicio"><span aria-hidden="true">✳</span> TG<span class="brand-dev">Dev</span></a>
+<nav aria-label="Navegação principal"><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#processo">Processo</a></nav>
+<a class="button outline" href="#contato">Pedir orçamento</a>
+</header>
+<main id="inicio">
+<section class="wrap hero" aria-labelledby="titulo">
+<div class="hero-art" aria-hidden="true"><img src="hero.webp" alt="" fetchpriority="high"></div>
+<div class="hero-copy">
+<p class="tag">DESENVOLVIMENTO WEB</p>
+<h1 id="titulo">Sites que dão<br> forma ao seu <em>negócio.</em></h1>
+<p class="intro">Criamos sites para apresentar sua empresa, explicar o que você oferece e facilitar o contato de quem quer contratar.</p>
+<div class="actions"><a class="button primary" href="#contato">Pedir orçamento</a><a class="button text-link" href="#projetos">Ver projetos conceituais</a></div>
+</div>
+</section>
+<section id="servicos" class="wrap section" aria-labelledby="servicos-titulo">
+<div class="section-top"><p class="tag">SERVIÇOS</p><h2 id="servicos-titulo">O site certo para<br> o seu objetivo.</h2></div>
+<div class="services">
+<article><span class="service-icon" aria-hidden="true">▤</span><h3>Site institucional</h3><p>Apresente sua empresa, seus serviços e seus canais de atendimento em um só lugar.</p></article>
+<article><span class="service-icon" aria-hidden="true">◎</span><h3>Landing page</h3><p>Dedique uma página a uma oferta, campanha ou lançamento, com foco em uma ação.</p></article>
+<article><span class="service-icon" aria-hidden="true">↻</span><h3>Reformulação de sites</h3><p>Atualize o visual e reorganize o conteúdo para que as informações sejam fáceis de encontrar no celular.</p></article>
+</div>
+</section>
+<section id="projetos" class="section projects" aria-labelledby="projetos-titulo">
+<div class="wrap">
+<div class="section-top"><p class="tag">PROJETOS CONCEITUAIS</p><h2 id="projetos-titulo">Dois jeitos de<br> contar uma história.</h2></div>
+<div class="projects-grid">
+<figure><div class="visual paper" aria-hidden="true"><div class="mock"><small>ESTÚDIO LINHA</small><div class="mock-line">Espaços<br> para viver.</div><div class="arch"></div></div></div><figcaption><strong>Estúdio Linha</strong><span>Conceito de site para arquitetura</span></figcaption></figure>
+<figure><div class="visual green" aria-hidden="true"><div class="mock"><small>VÉRTICE</small><div class="mock-line">Um passo<br> mais perto.</div><div class="rings"></div></div></div><figcaption><strong>Vértice</strong><span>Conceito de landing page para bem-estar</span></figcaption></figure>
+</div>
+</div>
+</section>
+<section id="processo" class="wrap section process" aria-labelledby="processo-titulo">
+<div class="section-top"><p class="tag">PROCESSO</p><h2 id="processo-titulo">Da ideia ao<br> site no ar.</h2></div>
+<ol><li><h3>Entender o projeto</h3><p>Conversamos sobre seu público, o conteúdo e o que o site precisa fazer.</p></li><li><h3>Definir a estrutura e o visual</h3><p>Organizamos as páginas e apresentamos a proposta visual para sua revisão.</p></li><li><h3>Desenvolver e publicar</h3><p>Construímos o site, revisamos a navegação e preparamos a publicação.</p></li></ol>
+</section>
+<section id="contato" class="wrap section contact" aria-labelledby="contato-titulo">
+<div><p class="tag">ORÇAMENTO</p><h2 id="contato-titulo">Vamos falar do seu projeto?</h2><p>Reúna o básico sobre o que você precisa para começar a conversa.</p></div>
+<form id="brief">
+<label for="tipo">Tipo de projeto</label>
+<select id="tipo" name="tipo"><option>Site institucional</option><option>Landing page</option><option>Reformulação de site</option><option>Ainda estou decidindo</option></select>
+<label for="descricao">Conte um pouco sobre o projeto</label>
+<textarea id="descricao" name="descricao" rows="4" maxlength="2000" required placeholder="Ex.: quero apresentar os serviços da minha empresa e receber pedidos de orçamento."></textarea>
+<button class="button dark" id="prepare" type="submit">Preparar mensagem</button>
+<p class="form-note" id="form-note">O canal de atendimento está em configuração. Você pode preparar e copiar sua mensagem.</p>
+<div id="result" hidden>
+<label for="message">Mensagem de orçamento</label>
+<textarea id="message" rows="6" readonly></textarea>
+<button class="button dark" type="button" id="copy">Copiar mensagem</button>
+</div>
+<p id="feedback" role="status"></p>
+</form>
+</section>
+</main>
+<footer class="wrap bar footer"><a class="brand" href="#inicio"><span aria-hidden="true">✳</span> TG<span class="brand-dev">Dev</span></a><p>Desenvolvimento de sites</p></footer>
+</body>
+</html>
