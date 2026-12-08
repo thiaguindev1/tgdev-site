@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="A TG Dev cria sites institucionais, landing pages e reformula sites para empresas. Conheça os serviços e prepare seu pedido de orçamento.">
-<meta name="theme-color" content="#091832">
+<meta name="theme-color" content="#061327">
 <title>TG Dev — Desenvolvimento de sites</title>
 <link rel="icon" href="tg-favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -26,13 +26,18 @@
 <p class="intro">Criamos sites para apresentar sua empresa, explicar o que você oferece e facilitar o contato de quem quer contratar.</p>
 <div class="actions"><a class="button primary" href="#contato">Pedir orçamento</a><a class="button text-link" href="#projetos">Explorar portfólio</a></div>
 </div>
-<div class="hero-mark" aria-hidden="true">Thiaguin <span>Dev</span></div>
+<a class="hero-feature" href="#mundo-dos-vidros">
+  <figure>
+    <img src="mundo-dos-vidros.webp" width="764" height="508" alt="" fetchpriority="high">
+    <figcaption><span>Projeto em destaque</span><strong>Mundo dos Vidros</strong></figcaption>
+  </figure>
+</a>
 </div>
 </section>
 <section id="projetos" class="section projects" aria-labelledby="projetos-titulo">
 <div class="wrap">
 <div class="section-top portfolio-heading">
-<div><p class="tag">PORTFÓLIO</p><h2 id="projetos-titulo">Projetos em código.</h2></div>
+<div><p class="tag">PORTFÓLIO</p><h2 id="projetos-titulo">Projetos selecionados</h2></div>
 <a class="button outline" href="https://github.com/thiaguindev1">Perfil no GitHub</a>
 </div>
 <div class="projects-grid">
@@ -48,7 +53,7 @@
 </div>
 </div>
 </article>
-<article class="project-card">
+<article class="project-card" id="mundo-dos-vidros">
 <div class="visual project-photo"><img src="mundo-dos-vidros.webp" width="764" height="508" alt="Varanda envidraçada exibida no projeto Mundo dos Vidros" loading="lazy"></div>
 <div class="case-copy">
 <p class="case-type">Site comercial · HTML, CSS e JavaScript</p>
@@ -82,7 +87,7 @@
 </div>
 </section>
 <section id="servicos" class="wrap section" aria-labelledby="servicos-titulo">
-<div class="section-top"><p class="tag">SERVIÇOS</p><h2 id="servicos-titulo">O site certo para<br> o seu objetivo.</h2></div>
+<div class="section-top"><p class="tag">SERVIÇOS</p><h2 id="servicos-titulo">O site certo para o seu objetivo.</h2></div>
 <div class="services">
 <article><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M8 13h8"/></svg></span><h3>Site institucional</h3><p>Apresente sua empresa, seus serviços e seus canais de atendimento em um só lugar.</p></article>
 <article><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Landing page</h3><p>Dedique uma página a uma oferta, campanha ou lançamento, com foco em uma ação.</p></article>
@@ -90,7 +95,7 @@
 </div>
 </section>
 <section id="processo" class="wrap section process" aria-labelledby="processo-titulo">
-<div class="section-top"><p class="tag">PROCESSO</p><h2 id="processo-titulo">Da ideia ao<br> site no ar.</h2></div>
+<div class="section-top"><p class="tag">PROCESSO</p><h2 id="processo-titulo">Da ideia ao site no ar.</h2></div>
 <ol><li><h3>Entender o projeto</h3><p>Conversamos sobre seu público, o conteúdo e o que o site precisa fazer.</p></li><li><h3>Definir a estrutura e o visual</h3><p>Organizamos as páginas e apresentamos a proposta visual para sua revisão.</p></li><li><h3>Desenvolver e publicar</h3><p>Construímos o site, revisamos a navegação e preparamos a publicação.</p></li></ol>
 </section>
 <section id="contato" class="wrap section contact" aria-labelledby="contato-titulo">
@@ -99,7 +104,7 @@
 <label for="tipo">Tipo de projeto</label>
 <select id="tipo" name="tipo"><option>Site institucional</option><option>Landing page</option><option>Reformulação de site</option><option>Ainda estou decidindo</option></select>
 <label for="descricao">Conte um pouco sobre o projeto</label>
-<textarea id="descricao" name="descricao" rows="4" maxlength="2000" required placeholder="Ex.: quero apresentar os serviços da minha empresa e receber pedidos de orçamento."></textarea>
+<textarea id="descricao" name="descricao" rows="4" aria-describedby="form-note" maxlength="2000" required placeholder="Ex.: quero apresentar os serviços da minha empresa e receber pedidos de orçamento."></textarea>
 <button class="button dark" id="prepare" type="submit">Preparar mensagem</button>
 <p class="form-note" id="form-note">O canal de atendimento está em configuração. Você pode preparar e copiar sua mensagem.</p>
 <div id="result" hidden>
