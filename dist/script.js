@@ -39,3 +39,22 @@ document.querySelector("#copy").addEventListener("click", async () => {
     feedback.textContent = "Mensagem selecionada. Use a opção de copiar do seu dispositivo.";
   }
 });
+
+document.querySelectorAll(".project-demo").forEach((demo) => {
+  const controls = demo.querySelector(".demo-modes");
+  const buttons = controls.querySelectorAll("button");
+  controls.hidden = false;
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      demo.dataset.mode = button.dataset.previewWidth;
+      buttons.forEach((mode) => mode.setAttribute("aria-pressed", String(mode === button)));
+    });
+  });
+});
+
+document.querySelectorAll(".service-quote").forEach((link) => {
+  link.addEventListener("click", () => {
+    form.tipo.value = link.dataset.service;
+    form.tipo.dispatchEvent(new Event("change"));
+  });
+});
