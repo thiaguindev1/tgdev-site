@@ -4,7 +4,7 @@ const result = document.querySelector("#result");
 const message = document.querySelector("#message");
 const feedback = document.querySelector("#feedback");
 
-description.addEventListener("input", () => {
+form.addEventListener("input", () => {
   description.setCustomValidity("");
   result.hidden = true;
   feedback.textContent = "";
@@ -24,6 +24,10 @@ form.addEventListener("submit", (event) => {
     return;
   }
   message.value = `Olá, TG Dev! Gostaria de pedir um orçamento.\n\nTipo de projeto: ${form.tipo.value}\n\nSobre o projeto: ${details}`;
+  const currentSite = form.elements.namedItem("site-atual").value.trim();
+  const deadline = form.elements.namedItem("prazo").value.trim();
+  if (currentSite) message.value += `\n\nSite atual: ${currentSite}`;
+  if (deadline) message.value += `\n\nPrazo desejado: ${deadline}`;
   result.hidden = false;
   message.focus();
   feedback.textContent = "Mensagem pronta para copiar.";
@@ -40,10 +44,31 @@ document.querySelector("#copy").addEventListener("click", async () => {
   }
 });
 
+const projectDialog = document.querySelector(".project-dialog");
+const dialogTitle = document.querySelector("#project-dialog-title");
+const dialogContent = projectDialog.querySelector(".project-dialog-content");
+let dialogTrigger;
+
+projectDialog.querySelector(".project-dialog-close").addEventListener("click", () => projectDialog.close());
+projectDialog.addEventListener("close", () => {
+  dialogContent.replaceChildren();
+  dialogTrigger?.focus();
+});
+
 document.querySelectorAll(".project-demo").forEach((demo) => {
   const controls = demo.querySelector(".demo-modes");
-  const buttons = controls.querySelectorAll("button");
+  const buttons = controls.querySelectorAll("[data-preview-width]");
   controls.hidden = false;
+  demo.querySelector(".demo-expand").addEventListener("click", (event) => {
+    const preview = demo.querySelector(".project-preview");
+    const frame = document.createElement("iframe");
+    frame.title = preview.title;
+    frame.src = preview.src;
+    dialogTitle.textContent = demo.closest(".project-story").querySelector("h3").textContent;
+    dialogTrigger = event.currentTarget;
+    dialogContent.replaceChildren(frame);
+    projectDialog.showModal();
+  });
   buttons.forEach((button) => {
     button.addEventListener("click", () => {
       demo.dataset.mode = button.dataset.previewWidth;
