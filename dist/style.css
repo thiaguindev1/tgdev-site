@@ -258,11 +258,6 @@ h3 { font-size: clamp(1.5rem, 2.65vw, 2.6rem); }
 .project-story h3 { font-size: clamp(1.9rem, 3.5vw, 3.5rem); }
 .featured h3 { font-size: clamp(2.45rem, 4.45vw, 4.65rem); }
 .project-cover { margin-top: .7rem; }
-.project-cover figcaption {
-  margin-top: .5rem;
-  color: var(--muted);
-  font-size: .8125rem;
-}
 .project-photo {
   display: block;
   width: 100%;
