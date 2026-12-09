@@ -103,7 +103,7 @@ h3 { font-size: clamp(1.5rem, 2.65vw, 2.6rem); }
   inset: 22%;
   transform: rotateX(10deg) rotateY(-16deg) rotateZ(-24deg);
   transform-style: preserve-3d;
-  animation: settle 4.6s ease-out both;
+  animation: sculpture-spin 24s linear infinite;
 }
 .sculpture-band {
   position: absolute;
@@ -127,9 +127,22 @@ h3 { font-size: clamp(1.5rem, 2.65vw, 2.6rem); }
 }
 .orbit-two { transform: rotate(35deg); opacity: .56; }
 .orbit-three { inset: 30% 8%; transform: rotate(-72deg); opacity: .38; }
-@keyframes settle {
-  from { transform: rotateX(24deg) rotateY(22deg) rotateZ(-34deg) translateY(.55rem); }
+@keyframes sculpture-spin {
+  from { transform: rotateX(10deg) rotateY(-16deg) rotateZ(-24deg); }
+  to { transform: rotateX(10deg) rotateY(344deg) rotateZ(-24deg); }
 }
+.sculpture-motion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  color: var(--muted);
+  font-size: .875rem;
+  cursor: pointer;
+}
+.sculpture-motion input { accent-color: var(--champagne); }
+.sculpture-stage:has(.sculpture-motion input:checked) .sculpture-object { animation-play-state: paused; }
 
 .projects { background: var(--graphite); }
 .section-top { margin-bottom: clamp(1.85rem, 4vw, 3.75rem); }
@@ -216,5 +229,6 @@ textarea::placeholder { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .sculpture-object { animation: none; }
+  .sculpture-motion { display: none; }
   .button { transition: none; }
 }
