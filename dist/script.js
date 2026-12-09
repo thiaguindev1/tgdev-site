@@ -83,3 +83,33 @@ document.querySelectorAll(".service-quote").forEach((link) => {
     form.tipo.dispatchEvent(new Event("change"));
   });
 });
+
+const projectFormats = {
+  institucional: {
+    type: "Site institucional",
+    description: "Reúna o que sua empresa oferece, para quem e como entrar em contato.",
+  },
+  landing: {
+    type: "Landing page",
+    description: "Apresente uma oferta ou campanha em uma página focada na ação que você espera do visitante.",
+  },
+  reformulacao: {
+    type: "Reformulação de site",
+    description: "Revise a estrutura, a experiência no celular e o visual do site que sua empresa já usa.",
+  },
+};
+const plannerOptions = document.querySelector(".planner-options");
+const plannerResult = document.querySelector("#planner-result");
+const plannerTitle = plannerResult.querySelector("h3");
+const plannerDescription = plannerResult.querySelector("p");
+const plannerQuote = document.querySelector("#planner-quote");
+
+function updateProjectFormat() {
+  const format = projectFormats[plannerOptions.querySelector("input:checked").value];
+  plannerTitle.textContent = format.type;
+  plannerDescription.textContent = format.description;
+  plannerQuote.dataset.service = format.type;
+}
+
+plannerOptions.addEventListener("change", updateProjectFormat);
+updateProjectFormat();
