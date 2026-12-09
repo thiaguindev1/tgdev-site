@@ -113,3 +113,45 @@ function updateProjectFormat() {
 
 plannerOptions.addEventListener("change", updateProjectFormat);
 updateProjectFormat();
+
+const projectLinks = new Map(
+  [...document.querySelectorAll(".project-index a")].map((link) => [link.hash.slice(1), link]),
+);
+let activeProject;
+const visibleProjects = new Set();
+const projectObserver = new IntersectionObserver((entries) => {
+  entries.forEach(({ target, isIntersecting }) => {
+    if (isIntersecting) visibleProjects.add(target);
+    else visibleProjects.delete(target);
+  });
+  const nextProject = [...visibleProjects].sort((a, b) =>
+    a.getBoundingClientRect().top - b.getBoundingClientRect().top
+  )[0];
+  if (nextProject === activeProject) return;
+  if (activeProject) {
+    projectLinks.get(activeProject.id).removeAttribute("aria-current");
+    activeProject.classList.remove("is-current");
+  }
+  activeProject = nextProject;
+  if (activeProject) {
+    projectLinks.get(activeProject.id).setAttribute("aria-current", "location");
+    activeProject.classList.add("is-current");
+  }
+}, { rootMargin: "-90px 0px -140px 0px" });
+
+projectLinks.forEach((link, id) => projectObserver.observe(document.getElementById(id)));
+
+const sculpture = document.querySelector(".sculpture");
+const interactiveMotion = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+function resetOrbitOffset() {
+  sculpture.style.removeProperty("--orbit-x");
+  sculpture.style.removeProperty("--orbit-y");
+}
+sculpture.addEventListener("pointermove", (event) => {
+  if (!interactiveMotion.matches || event.pointerType !== "mouse") return;
+  const { left, top, width, height } = sculpture.getBoundingClientRect();
+  sculpture.style.setProperty("--orbit-x", `${((event.clientX - left) / width - .5) * 28}px`);
+  sculpture.style.setProperty("--orbit-y", `${((event.clientY - top) / height - .5) * 28}px`);
+});
+sculpture.addEventListener("pointerleave", resetOrbitOffset);
+interactiveMotion.addEventListener("change", resetOrbitOffset);
