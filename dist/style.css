@@ -44,7 +44,12 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: -.055em;
   white-space: nowrap;
 }
-.brand img { width: clamp(2.125rem, 4vw, 2.625rem); height: auto; flex: none; }
+.brand img { width: clamp(2.3rem, 4.8vw, 3.375rem); height: auto; flex: none; }
+.site-header .brand {
+  gap: .75rem;
+  font-size: clamp(1.45rem, 3.2vw, 2.2rem);
+}
+.site-header .brand img { filter: drop-shadow(0 .2rem .55rem #d3a45b30); }
 .brand-dev { color: var(--champagne); font-family: var(--serif); font-weight: 400; font-style: italic; }
 nav { display: flex; gap: .35rem clamp(.75rem, 3vw, 2.4rem); }
 nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--muted); }
