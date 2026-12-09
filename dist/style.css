@@ -102,13 +102,49 @@ h3 { font-size: clamp(1.5rem, 2.65vw, 2.6rem); }
 .intro { margin-top: 1.5rem; max-width: 38ch; color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.15rem); }
 .actions { display: flex; flex-wrap: wrap; gap: .65rem 1.35rem; margin-top: 1.75rem; }
 
+.sculpture-stage { min-width: 0; }
 .sculpture {
   position: relative;
   isolation: isolate;
   width: 100%;
+  aspect-ratio: 4 / 3;
+  container-type: inline-size;
+}
+.sculpture::before,
+.sculpture::after {
+  position: absolute;
+  z-index: -1;
+  border: 1px solid #b5966a55;
+  border-radius: 50%;
+  content: "";
+}
+.sculpture::before { inset: 23% -14% 22% -5%; transform: rotate(-31deg); }
+.sculpture::after { inset: -9% 11% -6% 19%; transform: rotate(28deg); }
+.sculpture-hand {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(#000 86%, transparent), linear-gradient(90deg, #000 94%, transparent);
+  mask-composite: intersect;
+}
+.sculpture-atom {
+  position: absolute;
+  top: 41.5%;
+  left: 29.5%;
+  width: 17%;
   aspect-ratio: 1;
-  perspective: 55rem;
-  background: radial-gradient(ellipse at center, #292520, transparent 69%);
+  transform: translate(-50%, -50%);
+  perspective: 18rem;
+  background: radial-gradient(circle, #d6a96d38, transparent 62%);
+}
+.sculpture-atom::before {
+  position: absolute;
+  inset: 45%;
+  border-radius: 50%;
+  background: #f5dfb3;
+  box-shadow: 0 0 .8rem #e4b77d85;
+  content: "";
 }
 .sculpture-object {
   position: absolute;
@@ -120,7 +156,7 @@ h3 { font-size: clamp(1.5rem, 2.65vw, 2.6rem); }
 .sculpture-band {
   position: absolute;
   inset: 4% 14%;
-  border: clamp(.8rem, 3.3vw, 3rem) solid #baa389;
+  border: clamp(2px, .65cqw, 5px) solid #baa389;
   border-top-color: #f1ddbc;
   border-right-color: #786451;
   border-bottom-color: #534437;
@@ -132,7 +168,7 @@ h3 { font-size: clamp(1.5rem, 2.65vw, 2.6rem); }
 .orbit {
   position: absolute;
   inset: 34% 1%;
-  border: 1px solid #8e7d66;
+  border: 1px solid #d8ba8b9c;
   border-radius: 50%;
   transform: rotate(-31deg);
   pointer-events: none;
@@ -146,7 +182,7 @@ h3 { font-size: clamp(1.5rem, 2.65vw, 2.6rem); }
 .sculpture-motion {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: end;
   gap: .5rem;
   min-height: 2.75rem;
   color: var(--muted);
@@ -193,6 +229,7 @@ h3 { font-size: clamp(1.5rem, 2.65vw, 2.6rem); }
   width: 100%;
   height: clamp(28rem, 46vw, 43rem);
   border: 1px solid #695743;
+  border-top: 3px solid #ad8f61;
   border-radius: .35rem;
   background: var(--graphite);
 }
@@ -214,8 +251,18 @@ h3 { font-size: clamp(1.5rem, 2.65vw, 2.6rem); }
 
 .services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
 .services article { padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.service-icon {
+  display: inline-flex;
+  color: var(--champagne);
+  margin-bottom: 1rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #8e7d666b;
+  border-radius: 50%;
+}
 .services p, .process p:not(.tag), .contact p:not(.tag) { margin-top: .7rem; }
-.service-icon { display: inline-flex; color: var(--champagne); margin-bottom: 1rem; }
 .service-icon svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .process, .contact { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1fr); gap: var(--gap); }
 .process { padding-top: 0; }
