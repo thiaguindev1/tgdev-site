@@ -702,3 +702,11 @@ nav a[aria-current="page"] {
   .about-layout, .about-principles, .about-project-list { grid-template-columns: 1fr; }
   .about-emblem { width: min(75%, 17rem); }
 }
+
+.home-about {
+  background: #1f1a15;
+  border-top: 1px solid var(--line);
+}
+.home-about .section-top { margin-bottom: 0; }
+.home-about .button { margin-top: 1.5rem; }
+.home-about .about-articles { align-content: center; }
