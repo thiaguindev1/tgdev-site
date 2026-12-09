@@ -155,3 +155,30 @@ sculpture.addEventListener("pointermove", (event) => {
 });
 sculpture.addEventListener("pointerleave", resetOrbitOffset);
 interactiveMotion.addEventListener("change", resetOrbitOffset);
+
+const showcaseTabs = document.querySelector(".showcase-tabs");
+const showcaseButtons = [...showcaseTabs.querySelectorAll('[role="tab"]')];
+const showcasePanels = showcaseButtons.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
+
+function selectShowcase(index) {
+  showcaseButtons.forEach((tab, position) => {
+    const selected = position === index;
+    tab.setAttribute("aria-selected", String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    showcasePanels[position].hidden = !selected;
+  });
+}
+
+showcaseTabs.hidden = false;
+showcaseButtons.forEach((tab, index) => {
+  tab.addEventListener("click", () => selectShowcase(index));
+  tab.addEventListener("keydown", (event) => {
+    const last = showcaseButtons.length - 1;
+    const destinations = { ArrowLeft: index ? index - 1 : last, ArrowRight: index === last ? 0 : index + 1, Home: 0, End: last };
+    const next = destinations[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    selectShowcase(next);
+    showcaseButtons[next].focus();
+  });
+});
