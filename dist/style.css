@@ -637,3 +637,68 @@ textarea::placeholder, .brief-more input::placeholder { color: var(--muted); }
   .sculpture-motion { display: none; }
   .button { transition: none; }
 }
+
+.site-header nav { flex-wrap: wrap; }
+nav a[aria-current="page"] {
+  color: var(--champagne);
+  text-decoration: underline;
+  text-underline-offset: .35em;
+}
+.about-hero {
+  overflow: hidden;
+  background: radial-gradient(ellipse at 75% 55%, #2a2219, var(--black) 67%);
+}
+.about-layout, .about-principles {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: var(--gap);
+}
+.about-layout { align-items: center; padding-block: clamp(3.5rem, 9vw, 8rem); }
+.about-emblem {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: min(100%, 27rem);
+  aspect-ratio: 1;
+  justify-self: center;
+  border: 1px solid #a68d615c;
+  border-radius: 50%;
+}
+.about-emblem::before, .about-emblem::after {
+  position: absolute;
+  z-index: -1;
+  border: 1px solid #a68d6140;
+  border-radius: 50%;
+  content: "";
+}
+.about-emblem::before { inset: 26% -7%; transform: rotate(-37deg); }
+.about-emblem::after { inset: 24% -7%; transform: rotate(42deg); }
+.about-emblem img { width: 56%; height: auto; }
+.about-articles { display: grid; gap: 1.6rem; }
+.about-articles article { padding-top: 1.1rem; border-top: 1px solid var(--line); }
+.about-articles p, .about-next p:not(.tag) { margin-top: .75rem; color: var(--muted); }
+.about-projects { background: #171511; border-block: 1px solid var(--line); }
+.about-project-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(1.2rem, 5vw, 4rem);
+  margin: clamp(1.6rem, 4vw, 3.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.about-project-list a {
+  display: grid;
+  gap: .35rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--line);
+}
+.about-project-list span { font-family: var(--serif); font-size: clamp(1.35rem, 2.7vw, 2.1rem); line-height: 1.12; }
+.about-project-list small { color: var(--muted); font-size: .9375rem; }
+.about-project-list a:hover span { color: var(--champagne); text-decoration: underline; text-underline-offset: .2em; }
+.about-next { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; justify-content: space-between; align-items: end; }
+
+@media (max-width: 44rem) {
+  .about-layout, .about-principles, .about-project-list { grid-template-columns: 1fr; }
+  .about-emblem { width: min(75%, 17rem); }
+}
